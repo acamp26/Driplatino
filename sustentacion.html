@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guion de Sustentación · Drip Latino</title>
+  <link rel="icon" href="img/logo.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .doc { max-width: 900px; margin: 0 auto; }
+    .doc h1 { font-size: 1.9rem; margin-bottom: 6px; }
+    .doc h2 { font-size: 1.4rem; margin: 40px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--blue); }
+    .doc h3 { font-size: 1.1rem; margin: 22px 0 8px; color: var(--blue-2); }
+    .doc p, .doc li { color: #d6dbe6; }
+    .doc ul, .doc ol { margin: 8px 0 12px 22px; }
+    .doc table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: .92rem; }
+    .doc th, .doc td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+    .doc th { background: var(--bg-2); }
+    .table-wrap { overflow-x: auto; }
+    .sub { color: var(--muted); }
+    .note { background: rgba(47,91,234,.12); border-left: 4px solid var(--blue); padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
+    .print-btn { position: fixed; bottom: 20px; right: 20px; z-index: 60; }
+    @media print {
+      :root { --bg: #fff; --card: #fff; --bg-2: #eef1f7; --line: #c9cfdb; --text: #111; --muted: #444; }
+      body { background: #fff; color: #111; }
+      .print-btn { display: none; }
+      .doc p, .doc li { color: #111; }
+      section { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <button class="btn btn-primary print-btn" onclick="window.print()">🖨️ Guardar como PDF</button>
+
+  <section>
+    <div class="container doc">
+      <h1>Guion de la sustentación oral</h1>
+      <p class="sub">Proyecto Final INF 224 — Plataforma Web “Drip Latino · Shoes Care” · Universidad de Panamá / FIEC</p>
+      <p style="margin-top:12px">Duración: <strong>15 minutos de exposición</strong> más preguntas. Vale el <strong>15 %</strong> de la nota. Cada integrante habla un tiempo parecido, porque la rúbrica premia la participación equitativa y coordinada.</p>
+
+      <h2>1. Agenda y responsables</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Min.</th><th>Tema</th><th>Expone</th><th>Apoyo visual</th></tr>
+        <tr><td>0–2</td><td>Problema de Drip Latino, stakeholders y objetivos SMART</td><td>[Integrante 2] — PO</td><td>Portada, 1 diapositiva del problema</td></tr>
+        <tr><td>2–5</td><td>Por qué Scrum (ADR-01), backlog, estimación y ruta crítica</td><td>Arnold Campbell — SM</td><td>Tabla Scrum vs. Cascada, Gantt</td></tr>
+        <tr><td>5–8</td><td>KPIs, matriz de riesgos y pre-mortem</td><td>[Integrante 4] — QA</td><td>Mapa de calor de riesgos</td></tr>
+        <tr><td>8–10</td><td>Comunicación, liderazgo, Tuckman y negociación</td><td>[Integrante 2] — PO</td><td>Plan de comunicación</td></tr>
+        <tr><td>10–14</td><td>Demo en vivo: tablero Jira, flujo en GitHub y el sitio funcionando</td><td>[Integrante 3] — Dev</td><td>Pantalla compartida</td></tr>
+        <tr><td>14–15</td><td>Conclusiones y cierre</td><td>Arnold Campbell</td><td>1 diapositiva</td></tr>
+      </table></div>
+
+      <h2>2. Qué decir en cada parte</h2>
+
+      <h3>0–2 · Problema y objetivos ([Integrante 2])</h3>
+      <ul>
+        <li>Drip Latino vende por mensajes: pedidos perdidos, sin catálogo, sin datos de clientes ni medición de satisfacción.</li>
+        <li>Stakeholders: dueño (patrocinador), clientes, equipo, profesor, repartidor.</li>
+        <li>Un objetivo SMART de ejemplo: publicar el sitio con 4 productos en GitHub Pages antes del 13 de noviembre de 2026.</li>
+      </ul>
+
+      <h3>2–5 · Metodología y planificación (Arnold Campbell)</h3>
+      <ul>
+        <li>Scrum porque los requisitos cambian y el cliente revisa cada 2 semanas; somos 4, tamaño ideal.</li>
+        <li>61 puntos de historia en 4 sprints; 360 horas-persona con 15 % de reserva.</li>
+        <li>Planning poker con cartas a la vez para evitar el anclaje; PERT para las tareas inciertas.</li>
+        <li>Ruta crítica A → B → D → E → F = 9 semanas; la página de inicio tiene holgura.</li>
+      </ul>
+
+      <h3>5–8 · Control y riesgos ([Integrante 4])</h3>
+      <ul>
+        <li>Seguimiento (Daily, burndown) vs. control (revisar KPIs y corregir al final del sprint).</li>
+        <li>KPIs clave: velocidad ≥ 15 puntos, SPI ≥ 0.95, Lighthouse ≥ 85.</li>
+        <li>10 riesgos; los más altos: abandono de un integrante, cambios del cliente, pérdida de código y Ley 81.</li>
+        <li>Pre-mortem: imaginamos que el proyecto fracasó para encontrar debilidades a tiempo.</li>
+      </ul>
+
+      <h3>8–10 · Habilidades blandas ([Integrante 2])</h3>
+      <ul>
+        <li>Reuniones sincrónicas (Daily, Review) y canales asincrónicos (Slack, pull requests).</li>
+        <li>Liderazgo de servicio del Scrum Master; situacional según la experiencia de cada uno.</li>
+        <li>Fases de Tuckman: el conflicto es normal y se supera con reglas claras.</li>
+        <li>Escenario crítico: el cliente pidió pagos con tarjeta; negociamos ganar-ganar y lo pasamos a la fase 2.</li>
+      </ul>
+
+      <h3>10–14 · Demo en vivo ([Integrante 3])</h3>
+      <ol>
+        <li>Tablero de Jira: backlog, sprint activo, una tarjeta con responsable y puntos, y el burndown.</li>
+        <li>GitHub: una rama <code>feature/…</code>, un pull request revisado y el historial de commits.</li>
+        <li>Sitio publicado: agregar productos al carrito y ver el total.</li>
+        <li>Formulario: mostrar los errores de validación y la casilla de consentimiento de la Ley 81.</li>
+      </ol>
+
+      <h3>14–15 · Cierre (Arnold Campbell)</h3>
+      <ul>
+        <li>Scrum permitió ajustar el producto sin atrasar la entrega.</li>
+        <li>Las métricas y la matriz de riesgos dieron señales tempranas.</li>
+        <li>Agradecer y abrir la ronda de preguntas.</li>
+      </ul>
+
+      <h2>3. Preguntas probables del jurado</h2>
+      <div class="table-wrap"><table>
+        <tr><th>Pregunta</th><th>Respuesta corta</th><th>Responde</th><th>Sección del informe</th></tr>
+        <tr><td>¿Por qué no Cascada?</td><td>Cascada exige requisitos cerrados y una sola entrega al final; nuestro cliente cambiaba de idea y necesitaba ver avances cada 2 semanas.</td><td>Arnold</td><td>1.4</td></tr>
+        <tr><td>¿Qué pasa si se atrasa una actividad de la ruta crítica?</td><td>Se atrasa todo el proyecto. Usamos la reserva del 15 % y, si no alcanza, movemos historias “Could” a la fase 2.</td><td>Arnold</td><td>2.5.1</td></tr>
+        <tr><td>¿Cómo evitaron el anclaje al estimar?</td><td>En el planning poker todos muestran la carta al mismo tiempo; nadie dice su número antes.</td><td>Arnold</td><td>2.4</td></tr>
+        <tr><td>¿Cómo cumplen la Ley 81 de 2019?</td><td>Casilla de consentimiento con la finalidad de los datos, la contraseña nunca se guarda y accesos con mínimo privilegio. La fiscaliza la ANTAI.</td><td>[Integrante 4]</td><td>5.2.3</td></tr>
+        <tr><td>¿Qué harían si un integrante abandona?</td><td>Sus tareas están documentadas en Jira y su código revisado en pull requests; se redistribuyen sus historias.</td><td>[Integrante 4]</td><td>3.2 (R1)</td></tr>
+        <tr><td>¿Diferencia entre seguimiento y control?</td><td>Seguimiento es observar el avance; control es compararlo con el plan y corregir.</td><td>[Integrante 4]</td><td>3.0</td></tr>
+        <tr><td>¿Por qué Jira y no Trello?</td><td>Jira trae tableros Scrum, sprints, burndown y seguimiento de errores, pensados para equipos ágiles de software.</td><td>[Integrante 3]</td><td>5.1</td></tr>
+        <tr><td>¿Diferencia entre Git y GitHub?</td><td>Git es el control de versiones; GitHub es la plataforma que aloja el repositorio y añade pull requests e issues.</td><td>[Integrante 3]</td><td>5.2.1</td></tr>
+        <tr><td>¿Cómo resolvieron un conflicto en el equipo?</td><td>Colaboración: escuchar a ambas partes y decidir con datos; si no hay acuerdo en 48 h decide el PO (producto) o el SM (proceso).</td><td>[Integrante 2]</td><td>4.2.6</td></tr>
+        <tr><td>¿Usaron IA? ¿Es confiable?</td><td>Sí, para borradores; por las alucinaciones todo pasa por revisión humana en el pull request.</td><td>[Integrante 3]</td><td>5.2.3</td></tr>
+      </table></div>
+
+      <h2>4. Recomendaciones para sacar “Excelente”</h2>
+      <ul>
+        <li><strong>Dominio del tema:</strong> no leer las diapositivas; explicar cada decisión con su argumento técnico.</li>
+        <li><strong>Presentación:</strong> diapositivas con poco texto e imágenes del informe; ensayar con cronómetro al menos dos veces.</li>
+        <li><strong>Demo:</strong> tener Jira, GitHub y el sitio abiertos en pestañas antes de empezar, y capturas de respaldo por si falla el internet.</li>
+        <li><strong>Trabajo en equipo:</strong> cada uno presenta al siguiente; nadie interrumpe; si alguien duda, el responsable del tema lo apoya.</li>
+        <li><strong>Lenguaje:</strong> usar los términos del curso (ruta crítica, SPI, ADR, pre-mortem) y evitar muletillas.</li>
+      </ul>
+      <div class="note"><strong>Antes de presentar:</strong> reemplazar los nombres entre corchetes y confirmar que los enlaces de Jira, GitHub y el sitio abren sin pedir permisos.</div>
+    </div>
+  </section>
+</body>
+</html>
