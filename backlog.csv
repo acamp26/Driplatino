@@ -1,0 +1,12 @@
+Summary,Issue Type,Priority,Story Points,Sprint,Description
+HU-01 Página de inicio con la marca,Story,High,5,Sprint 1,Como cliente quiero ver una página de inicio con la marca para confiar en la tienda.
+HU-02 Sitio responsive en celular,Story,High,8,Sprint 1,Como cliente quiero navegar el sitio desde mi celular sin problemas.
+HU-03 Catálogo de productos,Story,High,5,Sprint 2,"Como cliente quiero ver los productos con foto, descripción y precio."
+HU-04 Carrito de pedidos,Story,High,8,Sprint 2,Como cliente quiero agregar productos a un carrito y ver el total.
+HU-05 Sección antes y después,Story,Medium,3,Sprint 2,Como cliente quiero ver el antes y después del servicio de limpieza.
+HU-06 Registro de clientes,Story,High,8,Sprint 3,Como cliente quiero registrarme para recibir promociones.
+HU-07 Validación del formulario,Story,High,5,Sprint 3,Como dueño quiero que el formulario valide cédula y correo para tener datos correctos.
+HU-08 Opinión del servicio,Story,Medium,3,Sprint 3,Como dueño quiero recibir la opinión del cliente sobre el servicio.
+HU-09 Publicación en GitHub Pages,Story,High,5,Sprint 4,Como dueño quiero que el sitio esté publicado en internet.
+HU-10 Pruebas de compatibilidad y rendimiento,Story,High,8,Sprint 4,Como equipo queremos pruebas de compatibilidad y rendimiento.
+HU-11 Manual de uso,Story,Low,3,Sprint 4,Como dueño quiero un manual de uso del sitio.
