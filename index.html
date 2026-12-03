@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drip Latino · Shoes Care</title>
+  <meta name="description" content="Productos y servicio de limpieza profesional para tus zapatos.">
+  <link rel="icon" href="img/logo.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Navegación -->
+  <nav class="nav">
+    <div class="container">
+      <a href="index.html" class="brand"><img src="img/logo.jpg" alt="Logo Drip">DRIP LATINO</a>
+      <button class="menu-btn" aria-label="Abrir menú">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Inicio</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#servicio">Servicio</a></li>
+        <li><a href="registro.html">Registro</a></li>
+        <li><a href="proyecto.html">Proyecto</a></li>
+        <li><a href="#" class="cart-pill" data-open-cart>🛒 <span id="cart-count">0</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero / bienvenida -->
+  <header class="hero">
+    <div class="container">
+      <div>
+        <h1>Bienvenidos a <span>Drip Latino</span></h1>
+        <p>Descubre los mejores productos para el cuidado de tus zapatos. Limpia, protege y mantén tus tenis como nuevos.</p>
+        <div class="actions">
+          <a href="#productos" class="btn btn-primary">Ver productos</a>
+          <a href="registro.html" class="btn btn-ghost">¡Regístrate para más información!</a>
+        </div>
+      </div>
+      <img src="img/kit-completo.jpeg" alt="Kit de limpieza Drip junto a unos tenis">
+    </div>
+  </header>
+
+  <!-- Beneficios -->
+  <section>
+    <div class="container grid grid-3">
+      <div class="card feature"><div class="icon">🧼</div><h3>Limpieza profunda</h3><p>Fórmula espumosa segura para cuero, gamuza, malla y lona.</p></div>
+      <div class="card feature"><div class="icon">🌿</div><h3>Desodorizante</h3><p>Elimina olores y deja una fragancia fresca por días.</p></div>
+      <div class="card feature"><div class="icon">🚚</div><h3>Entrega local</h3><p>Pedidos en la ciudad en 24–48 horas y pago contra entrega.</p></div>
+    </div>
+  </section>
+
+  <!-- Catálogo -->
+  <section id="productos">
+    <div class="container">
+      <h2 class="section-title">Productos</h2>
+      <p class="section-sub">Todo lo que necesitas para que tus zapatos luzcan impecables.</p>
+      <div id="catalogo" class="grid grid-4"></div>
+    </div>
+  </section>
+
+  <!-- Antes y después -->
+  <section id="servicio">
+    <div class="container split">
+      <img src="img/antes-despues.jpeg" alt="Tenis antes y después de la limpieza">
+      <div>
+        <h2 class="section-title">Antes y después</h2>
+        <p class="section-sub">¿No tienes tiempo? Nuestro servicio de limpieza profunda devuelve la vida a tus tenis favoritos.</p>
+        <ul style="color:var(--muted);margin:0 0 24px 18px">
+          <li>Limpieza de suela, entresuela y parte superior</li>
+          <li>Lavado de cordones y plantillas</li>
+          <li>Desodorización y secado controlado</li>
+        </ul>
+        <a href="registro.html" class="btn btn-primary">Agenda tu limpieza</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <span>© 2026 Drip Latino · Shoes Care</span>
+      <span>Proyecto INF 224 — Universidad de Panamá / FIEC</span>
+    </div>
+  </footer>
+
+  <!-- Carrito -->
+  <div class="overlay"></div>
+  <aside class="cart-panel" aria-label="Carrito">
+    <header><h3>Tu carrito</h3><button class="close-btn" aria-label="Cerrar">×</button></header>
+    <ul class="cart-items"></ul>
+    <div class="cart-footer">
+      <div style="display:flex;justify-content:space-between"><span>Total</span><strong id="cart-total">$0.00</strong></div>
+      <button id="checkout" class="btn btn-primary">Finalizar pedido</button>
+    </div>
+  </aside>
+  <div class="toast"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
