@@ -27,6 +27,18 @@ img { max-width: 100%; display: block; }
 a { color: var(--blue-2); }
 .container { width: min(var(--max), 100% - 32px); margin-inline: auto; }
 
+/* ---------- Accesibilidad ---------- */
+.skip-link {
+  position: absolute; left: 16px; top: -60px; z-index: 300;
+  background: var(--blue); color: #fff; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600;
+}
+.skip-link:focus { top: 12px; }
+:focus-visible { outline: 3px solid var(--blue-2); outline-offset: 2px; }
+.cart-panel:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
 /* ---------- Navegación ---------- */
 .nav {
   position: sticky; top: 0; z-index: 50;
@@ -73,7 +85,7 @@ a { color: var(--blue-2); }
 .hero h1 span { color: var(--blue-2); }
 .hero p { color: var(--muted); font-size: 1.15rem; margin-bottom: 28px; }
 .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-.hero img { border-radius: 20px; border: 1px solid var(--line); aspect-ratio: 4/5; object-fit: cover; width: 100%; }
+.hero img { border-radius: 20px; border: 1px solid var(--line); aspect-ratio: 4/5; object-fit: cover; width: 100%; height: auto; }
 @media (max-width: 760px) { .hero .container { grid-template-columns: 1fr; } }
 
 /* ---------- Secciones ---------- */
@@ -109,9 +121,10 @@ section { padding: 56px 0; }
 .cart-panel {
   position: fixed; top: 0; right: 0; height: 100%; width: min(380px, 100%);
   background: var(--bg-2); border-left: 1px solid var(--line); z-index: 100;
-  transform: translateX(100%); transition: transform .3s; display: flex; flex-direction: column;
+  transform: translateX(100%); transition: transform .3s, visibility .3s; display: flex; flex-direction: column;
+  visibility: hidden;
 }
-.cart-panel.open { transform: translateX(0); }
+.cart-panel.open { transform: translateX(0); visibility: visible; }
 .cart-panel header { display: flex; justify-content: space-between; align-items: center; padding: 18px; border-bottom: 1px solid var(--line); }
 .cart-items { flex: 1; overflow: auto; padding: 12px 18px; list-style: none; }
 .cart-items li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }

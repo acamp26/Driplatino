@@ -3,7 +3,11 @@
 // Menú móvil
 const menuBtn = document.querySelector(".menu-btn");
 const navLinks = document.querySelector(".nav-links");
-if (menuBtn) menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+if (menuBtn) menuBtn.addEventListener("click", () => {
+  const abierto = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(abierto));
+  menuBtn.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+});
 
 // ---------- Catálogo ----------
 const PRODUCTOS = [
@@ -85,10 +89,21 @@ function renderCarrito() {
 
 const panel = document.querySelector(".cart-panel");
 const overlay = document.querySelector(".overlay");
+let focoPrevio = null;
 function abrirCarrito(abrir) {
-  panel?.classList.toggle("open", abrir);
+  if (!panel) return;
+  panel.classList.toggle("open", abrir);
   overlay?.classList.toggle("show", abrir);
+  if (abrir) {
+    focoPrevio = document.activeElement;
+    panel.focus();
+  } else {
+    focoPrevio?.focus();
+  }
 }
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && panel?.classList.contains("open")) abrirCarrito(false);
+});
 document.querySelectorAll("[data-open-cart]").forEach((b) =>
   b.addEventListener("click", (e) => { e.preventDefault(); abrirCarrito(true); }));
 document.querySelector(".close-btn")?.addEventListener("click", () => abrirCarrito(false));

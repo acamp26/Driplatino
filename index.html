@@ -9,22 +9,24 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
 
   <!-- Navegación -->
-  <nav class="nav">
+  <nav class="nav" aria-label="Principal">
     <div class="container">
-      <a href="index.html" class="brand"><img src="img/logo.jpg" alt="Logo Drip">DRIP LATINO</a>
-      <button class="menu-btn" aria-label="Abrir menú">☰</button>
-      <ul class="nav-links">
+      <a href="index.html" class="brand"><img src="img/logo.jpg" alt="" width="40" height="40">DRIP LATINO</a>
+      <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+      <ul class="nav-links" id="menu">
         <li><a href="index.html" class="active">Inicio</a></li>
         <li><a href="#productos">Productos</a></li>
         <li><a href="#servicio">Servicio</a></li>
         <li><a href="registro.html">Registro</a></li>
-        <li><a href="#" class="cart-pill" data-open-cart>🛒 <span id="cart-count">0</span></a></li>
+        <li><a href="#" class="cart-pill" data-open-cart aria-label="Abrir carrito">🛒 <span id="cart-count">0</span></a></li>
       </ul>
     </div>
   </nav>
 
+  <main id="contenido">
   <!-- Hero / bienvenida -->
   <header class="hero">
     <div class="container">
@@ -36,7 +38,7 @@
           <a href="registro.html" class="btn btn-ghost">¡Regístrate para más información!</a>
         </div>
       </div>
-      <img src="img/kit-completo.jpeg" alt="Kit de limpieza Drip junto a unos tenis">
+      <img src="img/kit-completo.jpeg" alt="Kit de limpieza Drip junto a unos tenis" width="560" height="700" fetchpriority="high">
     </div>
   </header>
 
@@ -61,7 +63,7 @@
   <!-- Antes y después -->
   <section id="servicio">
     <div class="container split">
-      <img src="img/antes-despues.jpeg" alt="Tenis antes y después de la limpieza">
+      <img src="img/antes-despues.jpeg" alt="Tenis antes y después de la limpieza" loading="lazy" decoding="async">
       <div>
         <h2 class="section-title">Antes y después</h2>
         <p class="section-sub">¿No tienes tiempo? Nuestro servicio de limpieza profunda devuelve la vida a tus tenis favoritos.</p>
@@ -74,6 +76,7 @@
       </div>
     </div>
   </section>
+  </main>
 
   <footer>
     <div class="container">
@@ -84,16 +87,16 @@
 
   <!-- Carrito -->
   <div class="overlay"></div>
-  <aside class="cart-panel" aria-label="Carrito">
-    <header><h3>Tu carrito</h3><button class="close-btn" aria-label="Cerrar">×</button></header>
+  <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1">
+    <header><h3 id="cart-title">Tu carrito</h3><button class="close-btn" aria-label="Cerrar carrito">×</button></header>
     <ul class="cart-items"></ul>
     <div class="cart-footer">
       <div style="display:flex;justify-content:space-between"><span>Total</span><strong id="cart-total">$0.00</strong></div>
       <button id="checkout" class="btn btn-primary">Finalizar pedido</button>
     </div>
   </aside>
-  <div class="toast"></div>
+  <div class="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
