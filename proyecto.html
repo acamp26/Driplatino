@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyecto Final INF 224 · Drip Latino</title>
+  <link rel="icon" href="img/logo.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .doc { max-width: 900px; margin: 0 auto; }
+    .doc h2 { font-size: 1.6rem; margin: 48px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--blue); }
+    .doc h3 { font-size: 1.15rem; margin: 28px 0 10px; color: var(--blue-2); }
+    .doc p, .doc li { color: #d6dbe6; }
+    .doc ul, .doc ol { margin: 8px 0 12px 22px; }
+    .doc table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: .92rem; }
+    .doc th, .doc td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+    .doc th { background: var(--bg-2); }
+    .table-wrap { overflow-x: auto; }
+    .cover { text-align: center; padding: 40px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+    .cover img { width: 120px; margin: 0 auto 16px; border-radius: 12px; }
+    .cover h1 { font-size: 1.9rem; margin: 12px 0; }
+    .cover p { color: var(--muted); }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--blue-2); }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: .8rem; font-weight: 700; }
+    .alto { background: rgba(229,72,77,.18); color: #ff8a8d; }
+    .medio { background: rgba(242,177,52,.18); color: #f6c560; }
+    .bajo { background: rgba(47,191,113,.18); color: #5fd796; }
+    .gantt td.bar { background: var(--blue); }
+    .gantt td.hito { background: var(--warn); text-align: center; color: #000; font-weight: 700; }
+    .gantt td, .gantt th { text-align: center; min-width: 34px; }
+    .gantt td:first-child, .gantt th:first-child { text-align: left; min-width: 220px; }
+    .note { background: rgba(47,91,234,.12); border-left: 4px solid var(--blue); padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
+    .print-btn { position: fixed; bottom: 20px; right: 20px; z-index: 60; }
+    .wbs { list-style: none; margin-left: 0 !important; }
+    .wbs ul { list-style: none; margin-left: 22px !important; border-left: 1px dashed var(--line); padding-left: 12px; }
+
+    @media print {
+      :root { --bg: #fff; --card: #fff; --bg-2: #eef1f7; --line: #c9cfdb; --text: #111; --muted: #444; }
+      body { background: #fff; color: #111; }
+      .nav, .print-btn, footer { display: none; }
+      .doc p, .doc li { color: #111; }
+      .doc h2 { break-before: page; }
+      .cover { border: 0; min-height: 90vh; display: flex; flex-direction: column; justify-content: center; }
+      .gantt td.bar, .gantt td.hito { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .tag, td.alto, td.medio, td.bajo { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      section { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="container">
+      <a href="index.html" class="brand"><img src="img/logo.jpg" alt="Logo Drip">DRIP LATINO</a>
+      <button class="menu-btn" aria-label="Abrir menú">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="registro.html">Registro</a></li>
+        <li><a href="proyecto.html" class="active">Proyecto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <button class="btn btn-primary print-btn" onclick="window.print()">🖨️ Guardar como PDF</button>
+
+  <section>
+    <div class="container doc">
+
+      <!-- ================= PORTADA ================= -->
+      <div class="cover">
+        <p><strong>UNIVERSIDAD DE PANAMÁ</strong><br>Facultad de Informática, Electrónica y Comunicación (FIEC)</p>
+        <img src="img/logo.jpg" alt="Logo Drip Latino" style="margin-top:24px">
+        <h1>Plataforma Web de Ventas y Servicios “Drip Latino · Shoes Care”</h1>
+        <p>Proyecto Final — Diseño y Planificación Integral de un Proyecto Informático</p>
+        <p>INF 224 — Metodología de Proyectos Informáticos</p>
+        <p style="margin-top:20px"><strong>Integrantes:</strong><br>
+          Arnold Campbell — Scrum Master / Desarrollador Front-end<br>
+          [Integrante 2] — Product Owner<br>
+          [Integrante 3] — Desarrollador / Diseñador UI<br>
+          [Integrante 4] — QA / Documentación</p>
+        <p style="margin-top:20px"><strong>Profesor(a):</strong> [Nombre del profesor]<br>Panamá, noviembre de 2026</p>
+      </div>
+
+      <!-- ================= ÍNDICE ================= -->
+      <h2>Índice</h2>
+      <ol class="toc">
+        <li><a href="#intro">Introducción</a></li>
+        <li><a href="#m1">Módulo I: Fundamentos y selección de metodología</a></li>
+        <li><a href="#m2">Módulo II: Planificación del proyecto</a></li>
+        <li><a href="#m3">Módulo III: Monitoreo, control y evaluación</a></li>
+        <li><a href="#m4">Módulo IV: Habilidades blandas y gobernanza del equipo</a></li>
+        <li><a href="#m5">Módulo V: Implementación con herramientas informáticas</a></li>
+        <li><a href="#conclusiones">Conclusiones</a></li>
+        <li><a href="#anexos">Anexos</a></li>
+      </ol>
+
+      <!-- ================= INTRODUCCIÓN ================= -->
+      <h2 id="intro">Introducción</h2>
+      <p>Drip Latino es un emprendimiento panameño dedicado a la venta de productos para el cuidado del calzado (kits de limpieza, limpiadores y desodorizantes) y a un servicio de limpieza profunda de tenis. Actualmente sus ventas dependen de mensajes por redes sociales, sin catálogo organizado, sin registro de clientes y sin forma de medir la satisfacción.</p>
+      <p>Este informe presenta la gestión integral del proyecto de desarrollo de su plataforma web: desde la selección de la metodología hasta la planificación, el control de riesgos, el plan de comunicación del equipo y la evidencia en herramientas de gestión como Trello/Jira y GitHub. El producto resultante (sitio con catálogo, carrito de pedidos y formulario de registro) acompaña a este documento.</p>
+
+      <!-- ================= MÓDULO I ================= -->
+      <h2 id="m1">Módulo I: Fundamentos y selección de metodología</h2>
+
+      <h3>1.1 Ficha del proyecto</h3>
+      <div class="table-wrap"><table>
+        <tr><th style="width:30%">Título</th><td>Plataforma Web de Ventas y Servicios “Drip Latino · Shoes Care”</td></tr>
+        <tr><th>Cliente</th><td>Drip Latino (emprendimiento de cuidado de calzado)</td></tr>
+        <tr><th>Duración</th><td>9 semanas (14 de septiembre – 13 de noviembre de 2026)</td></tr>
+        <tr><th>Equipo</th><td>4 integrantes</td></tr>
+        <tr><th>Presupuesto estimado</th><td>B/. 0 en licencias (herramientas gratuitas); 360 horas-persona de esfuerzo</td></tr>
+        <tr><th>Tecnologías</th><td>HTML5, CSS3, JavaScript, Visual Studio Code, Git/GitHub, GitHub Pages</td></tr>
+      </table></div>
+
+      <h3>1.2 Justificación del problema</h3>
+      <ul>
+        <li><strong>Ventas desorganizadas:</strong> los pedidos llegan por mensajes directos y se pierden o se duplican.</li>
+        <li><strong>Sin catálogo:</strong> el cliente no conoce precios ni productos disponibles sin preguntar.</li>
+        <li><strong>Sin datos de clientes:</strong> no existe registro para promociones ni seguimiento.</li>
+        <li><strong>Sin medición de satisfacción:</strong> no se recogen opiniones del servicio de limpieza.</li>
+      </ul>
+      <p>Una plataforma web propia centraliza el catálogo, permite armar pedidos, registra clientes y recoge su opinión, mejorando la imagen de la marca y la eficiencia de las ventas.</p>
+
+      <h3>1.3 Partes interesadas (stakeholders)</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Stakeholder</th><th>Rol / interés</th><th>Influencia</th><th>Estrategia</th></tr>
+        <tr><td>Dueño de Drip Latino</td><td>Patrocinador; quiere aumentar ventas</td><td><span class="tag alto">Alta</span></td><td>Gestionar de cerca: demo al final de cada sprint</td></tr>
+        <tr><td>Clientes</td><td>Usuarios finales; comprar fácil y rápido</td><td><span class="tag medio">Media</span></td><td>Mantener informados: encuesta en formulario</td></tr>
+        <tr><td>Equipo de desarrollo</td><td>Construir y entregar el producto</td><td><span class="tag alto">Alta</span></td><td>Daily, retrospectivas</td></tr>
+        <tr><td>Profesor de INF 224</td><td>Evalúa la gestión del proyecto</td><td><span class="tag alto">Alta</span></td><td>Entregas formales e informe</td></tr>
+        <tr><td>Repartidor / proveedor</td><td>Recibe pedidos para entregar</td><td><span class="tag bajo">Baja</span></td><td>Monitorear: notificación de pedidos</td></tr>
+      </table></div>
+
+      <h3>1.4 Definición de la metodología: Scrum (Ágil)</h3>
+      <p>Se seleccionó <strong>Scrum</strong> con apoyo de un tablero <strong>Kanban</strong> para visualizar el flujo de tareas. Justificación:</p>
+      <div class="table-wrap"><table>
+        <tr><th>Criterio</th><th>Cascada</th><th>Scrum (elegida)</th></tr>
+        <tr><td>Requisitos</td><td>Deben estar cerrados al inicio</td><td>El cliente aún descubre lo que quiere (productos, precios, servicios) → requisitos cambiantes</td></tr>
+        <tr><td>Entregas</td><td>Una sola al final</td><td>Incrementos funcionales cada 2 semanas que el cliente puede probar</td></tr>
+        <tr><td>Riesgo</td><td>Errores se detectan tarde</td><td>Retroalimentación temprana en cada Sprint Review</td></tr>
+        <tr><td>Tamaño del equipo</td><td>Indiferente</td><td>Ideal para equipos pequeños (3–9 personas); somos 4</td></tr>
+        <tr><td>Plazo</td><td>Rígido</td><td>Time-boxing que se ajusta al calendario académico</td></tr>
+      </table></div>
+      <p><strong>Roles Scrum:</strong> Product Owner ([Integrante 2]), Scrum Master (Arnold Campbell), Equipo de desarrollo ([Integrante 3], [Integrante 4] y el Scrum Master como desarrollador).<br>
+      <strong>Eventos:</strong> Sprint Planning, Daily Scrum (15 min), Sprint Review, Sprint Retrospective.<br>
+      <strong>Artefactos:</strong> Product Backlog, Sprint Backlog, Incremento y Definición de Terminado (DoD).</p>
+      <div class="note"><strong>Definición de Terminado (DoD):</strong> código en GitHub con revisión de un compañero (pull request), página responsive probada en móvil y escritorio, sin errores en consola y aprobada por el Product Owner.</div>
+
+      <h3>1.5 Registro de Decisiones de Arquitectura (ADR)</h3>
+      <p>Cada decisión técnica importante queda documentada con su contexto y justificación. Así hay trazabilidad y el equipo no repite debates ya cerrados.</p>
+      <div class="table-wrap"><table>
+        <tr><th>ADR</th><th>Contexto</th><th>Decisión</th><th>Consecuencias</th></tr>
+        <tr><td>ADR-01 Metodología</td><td>Requisitos cambiantes y cliente disponible cada 2 semanas</td><td>Scrum con tablero Kanban</td><td>Entregas frecuentes; exige disciplina en los eventos Scrum</td></tr>
+        <tr><td>ADR-02 Tecnología</td><td>Equipo con dominio de HTML/CSS/JS; presupuesto B/. 0</td><td>Sitio estático en HTML5, CSS3 y JavaScript sin frameworks</td><td>Rápido y sin costos de servidor; sin base de datos en la fase 1</td></tr>
+        <tr><td>ADR-03 Hospedaje</td><td>Se necesita publicar gratis y con control de versiones</td><td>GitHub Pages</td><td>Despliegue automático al fusionar en <code>main</code>; el código es exportable para evitar <em>vendor lock-in</em></td></tr>
+        <tr><td>ADR-04 Datos personales</td><td>El formulario recoge nombre, cédula y correo</td><td>Consentimiento explícito y contraseña nunca almacenada (Ley 81 de 2019)</td><td>Cumplimiento legal; un campo más en el formulario</td></tr>
+        <tr><td>ADR-05 Gestión</td><td>Equipo Scrum de software</td><td>Jira para backlog y sprints; GitHub para código</td><td>Tableros Scrum, burndown y seguimiento de errores integrados</td></tr>
+      </table></div>
+
+      <!-- ================= MÓDULO II ================= -->
+      <h2 id="m2">Módulo II: Planificación del proyecto</h2>
+
+      <h3>2.1 Declaración del alcance</h3>
+      <p>El proyecto desarrollará un sitio web responsive para Drip Latino que incluye: página de inicio con identidad de marca, catálogo de productos y servicios con precios, carrito de pedidos, formulario de registro y opinión con validación, y publicación en internet mediante GitHub Pages.</p>
+      <p><strong>Fuera del alcance:</strong> pasarela de pagos en línea, panel de administración con base de datos, aplicación móvil nativa y facturación electrónica (propuestos para una fase 2).</p>
+
+      <h3>2.2 Objetivos SMART</h3>
+      <div class="table-wrap"><table>
+        <tr><th>#</th><th>Objetivo</th></tr>
+        <tr><td>1</td><td>Publicar el sitio web de Drip Latino con catálogo de al menos 4 productos/servicios en GitHub Pages antes del <strong>13 de noviembre de 2026</strong>.</td></tr>
+        <tr><td>2</td><td>Lograr que el sitio cargue en menos de <strong>3 segundos</strong> y obtenga una puntuación de rendimiento ≥ 85 en Google Lighthouse al cierre del Sprint 4.</td></tr>
+        <tr><td>3</td><td>Registrar al menos <strong>30 clientes</strong> mediante el formulario en el primer mes después del lanzamiento.</td></tr>
+        <tr><td>4</td><td>Completar el <strong>100 %</strong> de las historias de usuario priorizadas como “Must” dentro de los 4 sprints planificados.</td></tr>
+      </table></div>
+
+      <h3>2.3 Entregables clave</h3>
+      <ol>
+        <li>Acta de constitución y Product Backlog priorizado (Sprint 0).</li>
+        <li>Prototipo/maqueta de la interfaz (Sprint 1).</li>
+        <li>Página de inicio y catálogo responsive (Sprint 1–2).</li>
+        <li>Carrito de pedidos funcional (Sprint 2).</li>
+        <li>Formulario de registro con validaciones (Sprint 3).</li>
+        <li>Sitio publicado, manual de uso e informe final (Sprint 4).</li>
+      </ol>
+
+      <h3>2.4 Product Backlog y estimación del esfuerzo</h3>
+      <p>Técnica: <strong>Planning Poker</strong> con puntos de historia (serie Fibonacci) validado por <strong>juicio de expertos</strong> (consulta a un docente y a un desarrollador con experiencia). Velocidad estimada del equipo: <strong>16 puntos por sprint</strong>.</p>
+      <div class="table-wrap"><table>
+        <tr><th>ID</th><th>Historia de usuario</th><th>Prioridad</th><th>Puntos</th><th>Sprint</th></tr>
+        <tr><td>HU-01</td><td>Como cliente quiero ver una página de inicio con la marca para confiar en la tienda.</td><td>Must</td><td>5</td><td>1</td></tr>
+        <tr><td>HU-02</td><td>Como cliente quiero navegar el sitio desde mi celular sin problemas.</td><td>Must</td><td>8</td><td>1</td></tr>
+        <tr><td>HU-03</td><td>Como cliente quiero ver los productos con foto, descripción y precio.</td><td>Must</td><td>5</td><td>2</td></tr>
+        <tr><td>HU-04</td><td>Como cliente quiero agregar productos a un carrito y ver el total.</td><td>Must</td><td>8</td><td>2</td></tr>
+        <tr><td>HU-05</td><td>Como cliente quiero ver el antes y después del servicio de limpieza.</td><td>Should</td><td>3</td><td>2</td></tr>
+        <tr><td>HU-06</td><td>Como cliente quiero registrarme para recibir promociones.</td><td>Must</td><td>8</td><td>3</td></tr>
+        <tr><td>HU-07</td><td>Como dueño quiero que el formulario valide cédula y correo para tener datos correctos.</td><td>Must</td><td>5</td><td>3</td></tr>
+        <tr><td>HU-08</td><td>Como dueño quiero recibir la opinión del cliente sobre el servicio.</td><td>Should</td><td>3</td><td>3</td></tr>
+        <tr><td>HU-09</td><td>Como dueño quiero que el sitio esté publicado en internet.</td><td>Must</td><td>5</td><td>4</td></tr>
+        <tr><td>HU-10</td><td>Como equipo queremos pruebas de compatibilidad y rendimiento.</td><td>Must</td><td>8</td><td>4</td></tr>
+        <tr><td>HU-11</td><td>Como dueño quiero un manual de uso del sitio.</td><td>Could</td><td>3</td><td>4</td></tr>
+        <tr><th colspan="3">Total</th><th>61</th><th>4 sprints</th></tr>
+      </table></div>
+      <p><strong>Esfuerzo:</strong> 4 integrantes × 10 h/semana × 9 semanas = <strong>360 horas-persona</strong>. Con 61 puntos, cada punto equivale aproximadamente a 5 horas, dejando un 15 % de reserva para imprevistos y gestión.</p>
+      <div class="note"><strong>Pensamiento crítico al estimar (Kahneman):</strong> las estimaciones se hacen con el <em>Sistema 2</em> (analítico y deliberado), no con la intuición rápida del <em>Sistema 1</em>. Contra la <strong>falacia de la planificación</strong> (subestimar tiempo y costo) se usa la reserva del 15 % y la velocidad real de sprints anteriores. Contra el <strong>anclaje</strong> (quedarse pegado al primer número escuchado), en el planning poker todos muestran su carta a la vez y nadie dice su número antes.</div>
+
+      <h3>2.4.1 Estimación PERT de las actividades clave</h3>
+      <p>Para las tareas más inciertas se usa la estimación de tres valores: <strong>E = (O + 4M + P) / 6</strong>.</p>
+      <div class="table-wrap"><table>
+        <tr><th>Actividad</th><th>Optimista (h)</th><th>Más probable (h)</th><th>Pesimista (h)</th><th>Estimado (h)</th></tr>
+        <tr><td>Carrito de pedidos</td><td>24</td><td>36</td><td>60</td><td>38</td></tr>
+        <tr><td>Diseño responsive</td><td>20</td><td>32</td><td>50</td><td>33</td></tr>
+        <tr><td>Formulario y validaciones</td><td>18</td><td>28</td><td>44</td><td>29</td></tr>
+        <tr><td>Pruebas en dispositivos</td><td>16</td><td>24</td><td>40</td><td>25</td></tr>
+      </table></div>
+
+      <h3>2.5 Cronograma de sprints (diagrama de Gantt)</h3>
+      <div class="table-wrap"><table class="gantt">
+        <tr><th>Actividad</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th><th>S6</th><th>S7</th><th>S8</th><th>S9</th></tr>
+        <tr><td>Sprint 0 · Inicio y backlog (14–18 sep)</td><td class="bar"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Sprint 1 · Diseño, inicio, responsive (21 sep–2 oct)</td><td></td><td class="bar"></td><td class="bar"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Sprint 2 · Catálogo y carrito (5–16 oct)</td><td></td><td></td><td></td><td class="bar"></td><td class="bar"></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Sprint 3 · Registro y validación (19–30 oct)</td><td></td><td></td><td></td><td></td><td></td><td class="bar"></td><td class="bar"></td><td></td><td></td></tr>
+        <tr><td>Sprint 4 · Pruebas y publicación (2–13 nov)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="bar"></td><td class="bar"></td></tr>
+        <tr><td>Hito H1 · Backlog aprobado</td><td class="hito">◆</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Hito H2 · Prototipo aprobado</td><td></td><td></td><td class="hito">◆</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Hito H3 · Catálogo + carrito (MVP)</td><td></td><td></td><td></td><td></td><td class="hito">◆</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Hito H4 · Sitio publicado</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="hito">◆</td></tr>
+      </table></div>
+
+      <h3>2.5.1 Dependencias y ruta crítica</h3>
+      <p>Una <strong>dependencia</strong> indica que una tarea no puede empezar hasta que termine otra (por ejemplo, primero el diseño de la página y después su programación). La <strong>ruta crítica</strong> es la cadena de actividades que fija la duración total: si una se atrasa, se atrasa todo el proyecto.</p>
+      <div class="table-wrap"><table>
+        <tr><th>ID</th><th>Actividad</th><th>Depende de</th><th>Duración</th><th>¿Ruta crítica?</th></tr>
+        <tr><td>A</td><td>Entrevista y backlog</td><td>—</td><td>1 sem</td><td><span class="tag alto">Sí</span></td></tr>
+        <tr><td>B</td><td>Identidad visual y prototipo</td><td>A</td><td>2 sem</td><td><span class="tag alto">Sí</span></td></tr>
+        <tr><td>C</td><td>Página de inicio responsive</td><td>B</td><td>1 sem</td><td><span class="tag bajo">No (holgura 1 sem)</span></td></tr>
+        <tr><td>D</td><td>Catálogo y carrito</td><td>B</td><td>2 sem</td><td><span class="tag alto">Sí</span></td></tr>
+        <tr><td>E</td><td>Registro y validaciones</td><td>D</td><td>2 sem</td><td><span class="tag alto">Sí</span></td></tr>
+        <tr><td>F</td><td>Pruebas y publicación</td><td>C, E</td><td>2 sem</td><td><span class="tag alto">Sí</span></td></tr>
+      </table></div>
+      <p><strong>Ruta crítica:</strong> A → B → D → E → F = 9 semanas. La página de inicio (C) tiene holgura y puede avanzar en paralelo sin atrasar la entrega.</p>
+
+      <h3>2.6 Estructura de Desglose de Trabajo (EDT/WBS)</h3>
+      <ul class="wbs">
+        <li><strong>1. Plataforma Web Drip Latino</strong>
+          <ul>
+            <li><strong>1.1 Gestión del proyecto</strong> — acta, backlog, reuniones Scrum, informe final <em>(Scrum Master)</em></li>
+            <li><strong>1.2 Análisis</strong>
+              <ul><li>1.2.1 Entrevista con el cliente <em>(PO)</em></li><li>1.2.2 Historias de usuario y criterios de aceptación <em>(PO)</em></li></ul></li>
+            <li><strong>1.3 Diseño</strong>
+              <ul><li>1.3.1 Identidad visual y paleta <em>(Diseñador)</em></li><li>1.3.2 Prototipo de pantallas <em>(Diseñador)</em></li></ul></li>
+            <li><strong>1.4 Desarrollo</strong>
+              <ul><li>1.4.1 Página de inicio responsive <em>(Arnold)</em></li><li>1.4.2 Catálogo de productos <em>(Integrante 3)</em></li><li>1.4.3 Carrito de pedidos <em>(Arnold)</em></li><li>1.4.4 Formulario de registro y validaciones <em>(Integrante 3)</em></li></ul></li>
+            <li><strong>1.5 Pruebas</strong>
+              <ul><li>1.5.1 Pruebas funcionales <em>(QA)</em></li><li>1.5.2 Pruebas en móviles y navegadores <em>(QA)</em></li><li>1.5.3 Rendimiento con Lighthouse <em>(QA)</em></li></ul></li>
+            <li><strong>1.6 Implantación</strong>
+              <ul><li>1.6.1 Publicación en GitHub Pages <em>(Arnold)</em></li><li>1.6.2 Manual de uso y capacitación al cliente <em>(QA/Documentación)</em></li></ul></li>
+          </ul>
+        </li>
+      </ul>
+
+      <!-- ================= MÓDULO III ================= -->
+      <h2 id="m3">Módulo III: Monitoreo, control y evaluación</h2>
+
+      <h3>3.0 Seguimiento y control</h3>
+      <p>El <strong>seguimiento</strong> observa continuamente el avance: qué está terminado, pendiente o atrasado (Daily Scrum, tablero de Jira y burndown). El <strong>control</strong> compara ese avance real con lo planificado y aplica acciones correctivas, como ajustar el cronograma o redistribuir tareas (revisión de KPIs al final de cada sprint).</p>
+
+      <h3>3.1 Métricas de desempeño (KPIs)</h3>
+      <div class="table-wrap"><table>
+        <tr><th>KPI</th><th>Fórmula / fuente</th><th>Meta</th><th>Frecuencia</th></tr>
+        <tr><td>Velocidad del equipo</td><td>Puntos terminados por sprint</td><td>≥ 15 puntos</td><td>Cada sprint</td></tr>
+        <tr><td>Burndown del sprint</td><td>Puntos pendientes vs. días restantes (Jira/Trello)</td><td>Línea real ≤ ideal</td><td>Diaria</td></tr>
+        <tr><td>Índice de desempeño del cronograma (SPI)</td><td>Valor ganado / valor planificado</td><td>≥ 0.95</td><td>Cada sprint</td></tr>
+        <tr><td>% de historias completadas</td><td>HU terminadas / HU comprometidas × 100</td><td>≥ 90 %</td><td>Cada sprint</td></tr>
+        <tr><td>Defectos encontrados</td><td>Bugs abiertos en Issues de GitHub</td><td>≤ 3 por sprint</td><td>Semanal</td></tr>
+        <tr><td>Rendimiento web</td><td>Puntuación Lighthouse</td><td>≥ 85</td><td>Sprint 4</td></tr>
+        <tr><td>Satisfacción del cliente</td><td>Calificación en Sprint Review (1–5)</td><td>≥ 4</td><td>Cada sprint</td></tr>
+      </table></div>
+      <p><strong>Control de desviaciones:</strong> si el SPI baja de 0.90 o la velocidad cae más de un 20 %, el Scrum Master convoca una reunión de ajuste para re-priorizar el backlog con el Product Owner (mover historias “Could” a la fase 2) antes de comprometer horas extra.</p>
+
+      <h3>3.2 Matriz de riesgos y contingencias</h3>
+      <div class="table-wrap"><table>
+        <tr><th>#</th><th>Riesgo</th><th>Prob.</th><th>Impacto</th><th>Nivel</th><th>Mitigación (preventiva)</th><th>Contingencia (correctiva)</th></tr>
+        <tr><td>R1</td><td>Un integrante abandona o se ausenta por exámenes</td><td>Media</td><td>Alto</td><td><span class="tag alto">Alto</span></td><td>Documentar tareas en Trello/Jira; pair programming para compartir conocimiento</td><td>Redistribuir sus historias y mover las “Could” a fase 2</td></tr>
+        <tr><td>R2</td><td>El cliente cambia requisitos a mitad de sprint</td><td>Alta</td><td>Medio</td><td><span class="tag alto">Alto</span></td><td>Cambios solo entran al backlog, no al sprint en curso</td><td>El PO negocia qué historia sale para que entre la nueva</td></tr>
+        <tr><td>R3</td><td>Pérdida de código o conflictos de versiones</td><td>Media</td><td>Alto</td><td><span class="tag alto">Alto</span></td><td>GitHub con ramas por funcionalidad y pull requests</td><td>Restaurar desde el último commit estable</td></tr>
+        <tr><td>R4</td><td>Retrasos por subestimación de tareas</td><td>Media</td><td>Medio</td><td><span class="tag medio">Medio</span></td><td>Planning poker y 15 % de reserva</td><td>Reducir alcance del sprint y replanificar</td></tr>
+        <tr><td>R5</td><td>Incompatibilidad del sitio en algunos celulares</td><td>Baja</td><td>Medio</td><td><span class="tag bajo">Bajo</span></td><td>Diseño mobile-first y pruebas en varios dispositivos</td><td>Corregir con estilos específicos (media queries)</td></tr>
+        <tr><td>R6</td><td>Fotos del cliente de baja calidad o tardías</td><td>Media</td><td>Bajo</td><td><span class="tag bajo">Bajo</span></td><td>Solicitar material en el Sprint 0</td><td>Usar imágenes provisionales optimizadas</td></tr>
+        <tr><td>R7</td><td>Incumplir la Ley 81 de 2019 al recoger cédula y correo</td><td>Media</td><td>Alto</td><td><span class="tag alto">Alto</span></td><td>Casilla de consentimiento, finalidad declarada, contraseña nunca guardada</td><td>Retirar los datos afectados y notificar al titular y a la ANTAI</td></tr>
+        <tr><td>R8</td><td>Shadow IT / shadow AI: uso de apps o IA no autorizadas con datos del cliente</td><td>Media</td><td>Medio</td><td><span class="tag medio">Medio</span></td><td>Lista de herramientas aprobadas; no pegar datos de clientes en IA</td><td>Revocar accesos y revisar qué datos se expusieron</td></tr>
+        <tr><td>R9</td><td>Alucinaciones de la IA en código o textos generados</td><td>Media</td><td>Medio</td><td><span class="tag medio">Medio</span></td><td>Todo lo generado con IA pasa por revisión humana en el pull request</td><td>Revertir el commit y corregir</td></tr>
+        <tr><td>R10</td><td>Vendor lock-in con la plataforma de hospedaje</td><td>Baja</td><td>Medio</td><td><span class="tag bajo">Bajo</span></td><td>Sitio estático estándar, sin servicios propietarios</td><td>Migrar a Netlify u otro hosting en menos de un día</td></tr>
+      </table></div>
+
+      <h3>3.3 Mapa de calor: probabilidad × impacto</h3>
+      <p>La matriz prioriza las amenazas según su probabilidad y su impacto, para atender primero las de la esquina superior derecha.</p>
+      <div class="table-wrap"><table style="text-align:center">
+        <tr><th>Probabilidad ↓ / Impacto →</th><th>Bajo</th><th>Medio</th><th>Alto</th></tr>
+        <tr><th>Alta</th><td class="medio"></td><td class="alto">R2</td><td class="alto"></td></tr>
+        <tr><th>Media</th><td class="bajo">R6</td><td class="medio">R4 · R8 · R9</td><td class="alto">R1 · R3 · R7</td></tr>
+        <tr><th>Baja</th><td class="bajo"></td><td class="bajo">R5 · R10</td><td class="medio"></td></tr>
+      </table></div>
+
+      <h3>3.4 Pre-mortem</h3>
+      <p>En el Sprint 0 el equipo imaginó que el proyecto ya había fracasado y se preguntó por qué. Así salen las debilidades que el optimismo oculta:</p>
+      <ul>
+        <li>“Nadie usó el carrito porque el sitio era lento en el celular” → se agregó el KPI de Lighthouse ≥ 85 y la prueba en móviles (HU-10).</li>
+        <li>“El cliente no aprobó el diseño y rehicimos todo” → hito H2 de aprobación del prototipo antes de programar.</li>
+        <li>“Un integrante se fue y nadie entendía su código” → pull requests revisados y documentación en Jira (R1).</li>
+        <li>“Nos multaron por manejar mal las cédulas” → consentimiento y ADR-04 (R7).</li>
+      </ul>
+
+      <!-- ================= MÓDULO IV ================= -->
+      <h2 id="m4">Módulo IV: Habilidades blandas y gobernanza del equipo</h2>
+
+      <h3>4.1 Estrategia de comunicación</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Reunión / comunicación</th><th>Participantes</th><th>Frecuencia</th><th>Canal</th><th>Objetivo</th></tr>
+        <tr><td>Daily Scrum</td><td>Equipo</td><td>Lun–vie, 15 min</td><td>Teams / Slack (huddle)</td><td>¿Qué hice? ¿Qué haré? ¿Qué me bloquea?</td></tr>
+        <tr><td>Sprint Planning</td><td>Equipo + PO</td><td>Inicio de sprint (1 h)</td><td>Presencial / Teams</td><td>Comprometer historias del sprint</td></tr>
+        <tr><td>Sprint Review</td><td>Equipo + cliente</td><td>Fin de sprint (45 min)</td><td>Presencial + demo</td><td>Mostrar incremento y recibir retroalimentación</td></tr>
+        <tr><td>Retrospectiva</td><td>Equipo</td><td>Fin de sprint (30 min)</td><td>Teams</td><td>Mejorar la forma de trabajo</td></tr>
+        <tr><td>Avisos y dudas rápidas</td><td>Equipo</td><td>Continuo</td><td>Slack #general, #desarrollo</td><td>Coordinación diaria</td></tr>
+        <tr><td>Informes formales</td><td>Profesor / cliente</td><td>Por hito</td><td>Correo institucional</td><td>Entregas y aprobaciones</td></tr>
+      </table></div>
+      <p><strong>Reglas:</strong> respuesta en menos de 24 h en días hábiles; decisiones importantes quedan por escrito en Trello/Jira; los acuerdos con el cliente se confirman por correo.</p>
+      <p><strong>Comunicación sincrónica y asincrónica:</strong> las reuniones Scrum por Teams o Zoom son <em>sincrónicas</em> (todos en tiempo real). Los canales de Slack y los comentarios en pull requests son <em>asincrónicos</em> (cada uno responde cuando puede). Teams se usa de forma mixta. Regla: lo urgente o lo que necesita debate va a reunión; lo informativo, al canal.</p>
+
+      <h3>4.2 Gestión de conflictos y liderazgo</h3>
+
+      <h3>4.2.1 Gestión y liderazgo</h3>
+      <p>La <strong>gestión</strong> se centra en los procesos: planificar tareas, asignar recursos, controlar horarios y KPIs. El <strong>liderazgo</strong> se centra en las personas: influir, motivar y guiar. El proyecto necesita las dos.</p>
+      <div class="table-wrap"><table>
+        <tr><th>Estilo de liderazgo</th><th>En qué consiste</th><th>Cuándo lo usamos</th></tr>
+        <tr><td>Transformacional</td><td>Inspira a poner el bien del grupo por encima del interés propio</td><td>Al definir la visión de la marca y en la lluvia de ideas del diseño</td></tr>
+        <tr><td>Transaccional</td><td>Incentivos y penalizaciones</td><td>Tareas repetitivas: cumplir la DoD y los plazos del sprint</td></tr>
+        <tr><td>Situacional</td><td>Ajusta la dirección o la delegación según la madurez del equipo</td><td>Más guía a quien aprende JavaScript; más autonomía al experto</td></tr>
+        <tr><td>Servidor (principal)</td><td>Prioriza las necesidades del equipo y le quita obstáculos</td><td>Rol diario del Scrum Master</td></tr>
+      </table></div>
+
+      <h3>4.2.2 Motivar e inspirar</h3>
+      <p><strong>Motivar</strong> es estimular el interés y el esfuerzo diario; <strong>inspirar</strong> es dar confianza y una visión clara (“Drip Latino vendiendo en línea en noviembre”). Las seis estrategias aplicadas:</p>
+      <ol>
+        <li><strong>Metas específicas:</strong> cada sprint tiene un objetivo y puntos comprometidos.</li>
+        <li><strong>Reconocer éxitos</strong> individuales y grupales en la Sprint Review.</li>
+        <li><strong>Comunicación sin miedo</strong> a ser menospreciado (ver seguridad psicológica).</li>
+        <li><strong>Aprendizaje técnico:</strong> sesiones cortas de Git y JavaScript entre compañeros.</li>
+        <li><strong>Dar el ejemplo</strong> con compromiso, responsabilidad y respeto.</li>
+        <li><strong>Confianza:</strong> cada uno decide cómo resolver las tareas de su área.</li>
+      </ol>
+
+      <h3>4.2.3 Delegación</h3>
+      <p>Delegar no es desentenderse: el líder sigue siendo responsable del resultado. Al asignar una historia se aclara el objetivo, el plazo y el criterio de aceptación, se dan los recursos y se revisa el avance en la Daily, dejando autonomía sobre el cómo.</p>
+
+      <h3>4.2.4 Toma de decisiones</h3>
+      <p>Ejemplo: elegir dónde publicar el sitio.</p>
+      <ol>
+        <li><strong>Reconocer el problema:</strong> el sitio debe estar en internet sin costo.</li>
+        <li><strong>Reunir información:</strong> GitHub Pages, Netlify, hosting pagado.</li>
+        <li><strong>Analizar soluciones</strong> según costo, facilidad y dominio propio.</li>
+        <li><strong>Sopesar beneficios y riesgos:</strong> gratis y con despliegue automático, pero sin backend.</li>
+        <li><strong>Elegir:</strong> GitHub Pages (ADR-03).</li>
+        <li><strong>Comprobar resultados:</strong> sitio publicado y Lighthouse ≥ 85.</li>
+      </ol>
+
+      <h3>4.2.5 Fases del equipo (Tuckman) y seguridad psicológica</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Fase</th><th>Qué ocurre</th><th>Qué hace el equipo</th></tr>
+        <tr><td>1. Formación</td><td>Se conocen; dependen del líder</td><td>Sprint 0: roles, reglas y canales</td></tr>
+        <tr><td>2. Conflicto (Storming)</td><td>Surgen diferencias de opinión y de método</td><td>Se gestionan con datos y colaboración; es una fase normal</td></tr>
+        <tr><td>3. Normatividad</td><td>Reglas claras estabilizan al grupo</td><td>DoD, convenciones de Git y acuerdos de la retrospectiva</td></tr>
+        <tr><td>4. Desempeño (Performing)</td><td>Alto rendimiento y autonomía</td><td>Sprints 3–4 con velocidad estable</td></tr>
+        <tr><td>5. Disolución</td><td>Cierre del proyecto</td><td>Entrega, lecciones aprendidas y revocar accesos</td></tr>
+      </table></div>
+      <p><strong>Seguridad psicológica:</strong> un clima de confianza donde cualquiera puede opinar, preguntar o equivocarse sin miedo a represalias. En la retrospectiva se habla de problemas, no de culpables; así el equipo admite errores pronto e innova.</p>
+
+      <h3>4.2.6 Conflictos y negociación</h3>
+      <ul>
+        <li><strong>Liderazgo situacional y de servicio:</strong> el Scrum Master no manda, elimina bloqueos y facilita; adapta su estilo según la experiencia de cada integrante (más guía al nuevo, más autonomía al experto).</li>
+        <li><strong>Motivación:</strong> reconocer públicamente los logros en la Review, rotar tareas interesantes y celebrar cada hito cumplido.</li>
+        <li><strong>Delegación:</strong> cada integrante elige historias según sus fortalezas (pull, no push), con un responsable claro en cada tarjeta.</li>
+        <li><strong>Resolución de conflictos (modelo Thomas–Kilmann):</strong> se prioriza la <em>colaboración</em>: escuchar ambas partes, separar a la persona del problema y buscar una solución basada en datos (métricas, pruebas). Si no hay acuerdo en 48 h, decide el PO en temas de producto y el Scrum Master en temas de proceso.</li>
+        <li><strong>Negociación en escenarios críticos:</strong> ante un retraso o un cambio urgente del cliente se usa la negociación ganar-ganar: se ofrece entregar lo de mayor valor en la fecha comprometida y trasladar lo demás al siguiente sprint, en lugar de sacrificar calidad.</li>
+      </ul>
+      <p><strong>Las seis estrategias de negociación ganar-ganar</strong> (todas las partes obtienen ventajas): escucha activa, identificar intereses comunes, comunicación clara y respetuosa, buscar alternativas en lugar de solo aceptar o rechazar, usar criterios objetivos (presupuesto, tiempos, resultados de pruebas) y flexibilidad sin sacrificar objetivos ni calidad.</p>
+      <div class="note"><strong>Escenario crítico ejemplo:</strong> en el Sprint 3 el cliente pide agregar pagos con tarjeta. El equipo explica el impacto (seguridad, costo, 2 sprints extra), propone en su lugar “pedido por WhatsApp/pago contra entrega” para esta fase y deja la pasarela documentada para la fase 2. El cliente acepta porque recibe una solución hoy sin poner en riesgo la fecha.</div>
+
+      <!-- ================= MÓDULO V ================= -->
+      <h2 id="m5">Módulo V: Implementación con herramientas informáticas</h2>
+
+      <h3>5.1 Software de gestión (Trello / Jira)</h3>
+      <p>El backlog se configuró en <strong>[Trello o Jira]</strong> con las columnas: <em>Product Backlog → Sprint Backlog → En progreso → En revisión → Terminado</em>. Cada tarjeta contiene la historia, sus puntos, responsable, fecha y criterios de aceptación. El archivo <code>backlog.csv</code> incluido en el proyecto permite importar todas las historias directamente a Jira.</p>
+      <p><strong>Enlace al tablero:</strong> [pega aquí el enlace público o de invitación]</p>
+      <p><em>[Insertar capturas: tablero con tareas asignadas, Gantt/Timeline y burndown]</em></p>
+
+      <p><strong>¿Por qué Jira?</strong> Está pensada para equipos ágiles de software: tableros Scrum y Kanban, backlog, planificación de sprints, burndown y seguimiento de errores. Si se usa <strong>Trello</strong>, el tablero es el proyecto, las listas son las etapas (Por hacer → En proceso → En revisión → Completado) y las tarjetas son las tareas.</p>
+
+      <h3>5.2 Entorno de colaboración</h3>
+      <ul>
+        <li><strong>Slack / Microsoft Teams:</strong> canales <code>#general</code>, <code>#desarrollo</code>, <code>#cliente</code> y reuniones diarias. <em>[Insertar captura]</em></li>
+        <li><strong>GitHub:</strong> repositorio con rama <code>main</code> (estable) y ramas <code>feature/…</code> por historia; cada cambio entra por pull request revisado. Las incidencias se registran como Issues. <em>[Insertar captura]</em></li>
+        <li><strong>Visual Studio Code + Live Server:</strong> entorno de desarrollo del sitio.</li>
+        <li><strong>GitHub Pages:</strong> publicación del sitio.</li>
+      </ul>
+      <p><strong>Repositorio:</strong> [https://github.com/usuario/drip-latino]<br>
+         <strong>Sitio publicado:</strong> [https://usuario.github.io/drip-latino]</p>
+
+      <h3>5.2.1 Git y flujo de trabajo en GitHub</h3>
+      <p><strong>Git</strong> es el sistema de control de versiones distribuido que registra los cambios del código; <strong>GitHub</strong> es la plataforma que aloja el repositorio y añade pull requests, issues y GitHub Actions.</p>
+      <div class="table-wrap"><table>
+        <tr><th>Concepto</th><th>Significado</th><th>Convención en el proyecto</th></tr>
+        <tr><td>Commit</td><td>Registro de un cambio</td><td><code>HU-04: agrega total del carrito</code></td></tr>
+        <tr><td>Branch</td><td>Línea de trabajo paralela</td><td><code>feature/hu-04-carrito</code></td></tr>
+        <tr><td>Pull request</td><td>Propuesta de cambio que otros revisan</td><td>Mínimo 1 aprobación antes de fusionar</td></tr>
+        <tr><td>Merge</td><td>Combinar una rama con otra</td><td>Solo a <code>main</code> tras pasar la revisión</td></tr>
+      </table></div>
+      <ol>
+        <li>Crear una rama para la historia.</li>
+        <li>Hacer commits con los cambios.</li>
+        <li>Abrir una pull request.</li>
+        <li>Un compañero revisa el código.</li>
+        <li>Las pruebas automáticas (GitHub Actions) verifican que nada se rompió.</li>
+        <li>Fusionar con <code>main</code>; GitHub Pages despliega el sitio.</li>
+      </ol>
+
+      <h3>5.2.2 Integraciones (API y webhooks)</h3>
+      <p>Una <strong>API</strong> permite que dos sistemas intercambien datos; un <strong>webhook</strong> es un aviso automático cuando ocurre un evento. En el proyecto: GitHub envía un webhook a Slack en cada pull request, y Jira se conecta con GitHub para que el commit <code>HU-04</code> aparezca en su tarjeta.</p>
+
+      <h3>5.2.3 Seguridad, accesos y uso de IA</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Herramienta</th><th>Product Owner</th><th>Scrum Master</th><th>Desarrolladores</th><th>Cliente</th></tr>
+        <tr><td>Jira</td><td>Administrador</td><td>Administrador</td><td>Editor</td><td>Solo lectura</td></tr>
+        <tr><td>GitHub</td><td>Lectura</td><td>Admin del repo</td><td>Escritura (sin push directo a main)</td><td>Sin acceso</td></tr>
+        <tr><td>Slack / Teams</td><td>Miembro</td><td>Propietario</td><td>Miembro</td><td>Invitado en #cliente</td></tr>
+      </table></div>
+      <ul>
+        <li><strong>Principio de mínimo privilegio:</strong> cada persona accede solo a lo que necesita, y los accesos se revocan al cerrar el proyecto.</li>
+        <li><strong>Shadow IT:</strong> solo se usan las herramientas de esta tabla; ninguna app o IA no aprobada maneja datos del cliente.</li>
+        <li><strong>IA:</strong> Gartner pronosticó en 2019 que para 2030 la IA eliminará el 80 % de las tareas de gestión (recolectar datos, seguimiento, reportes). La usamos para borradores y reportes, pero por las <em>alucinaciones</em> y la <em>caja negra</em> todo pasa por revisión humana.</li>
+        <li><strong>Ley 81 de 2019 (Panamá):</strong> protección de datos personales, vigente desde el 29 de marzo de 2021, reglamentada por el Decreto Ejecutivo 285 de 2021 y fiscalizada por la ANTAI. El formulario pide consentimiento y nunca guarda la contraseña.</li>
+      </ul>
+
+      <h3>5.3 Producto desarrollado</h3>
+      <div class="grid grid-3">
+        <a class="card feature" href="index.html" style="text-decoration:none;color:inherit"><div class="icon">🏠</div><h3>Inicio y catálogo</h3><p>Página responsive con productos, precios y antes/después.</p></a>
+        <a class="card feature" href="index.html#productos" style="text-decoration:none;color:inherit"><div class="icon">🛒</div><h3>Carrito</h3><p>Agregar/quitar productos, total automático y pedido.</p></a>
+        <a class="card feature" href="registro.html" style="text-decoration:none;color:inherit"><div class="icon">📝</div><h3>Registro</h3><p>Formulario con validación de cédula, correo y contraseña.</p></a>
+      </div>
+
+      <!-- ================= CONCLUSIONES ================= -->
+      <h2 id="conclusiones">Conclusiones</h2>
+      <ul>
+        <li>Scrum resultó adecuado para un cliente cuyos requisitos evolucionaron durante el proyecto, ya que cada Sprint Review permitió ajustar el producto sin retrasar la entrega final.</li>
+        <li>La estimación con planning poker y juicio de expertos, junto con una reserva del 15 %, permitió un cronograma realista de 4 sprints con hitos verificables.</li>
+        <li>Los KPIs (velocidad, burndown, SPI) y la matriz de riesgos dieron al equipo señales tempranas para corregir desviaciones antes de que afectaran la fecha de entrega.</li>
+        <li>Las habilidades blandas —comunicación clara, liderazgo de servicio y negociación ganar-ganar— fueron tan importantes como la parte técnica para mantener al equipo coordinado.</li>
+        <li>Herramientas como Trello/Jira, GitHub y Slack/Teams aportaron trazabilidad y evidencia real del trabajo de cada integrante.</li>
+        <li>Aplicar el pensamiento crítico (pre-mortem, ADR, evitar el anclaje) y cumplir la Ley 81 de 2019 hizo el proyecto más seguro y defendible ante el cliente.</li>
+      </ul>
+
+      <!-- ================= ANEXOS ================= -->
+      <h2 id="anexos">Anexos</h2>
+      <ul>
+        <li>Anexo A — Tablero Trello/Jira: [enlace]</li>
+        <li>Anexo B — Repositorio GitHub: [enlace]</li>
+        <li>Anexo C — Sitio publicado: [enlace]</li>
+        <li>Anexo D — Espacio de Slack/Teams: [enlace de invitación]</li>
+        <li>Anexo E — Archivo <code>backlog.csv</code> (importación a Jira)</li>
+        <li>Anexo F — Autoevaluación con la rúbrica</li>
+      </ul>
+
+      <h3>Anexo F — Autoevaluación con la rúbrica (25 %)</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Criterio</th><th>Lo que pide “Excelente”</th><th>Dónde está en este informe</th><th>Estado</th></tr>
+        <tr><td>Fundamentos y metodología (M. I)</td><td>Alcance, objetivos y justificación sólida de la metodología</td><td>1.1–1.5 (ficha, stakeholders, Scrum vs. Cascada, ADR)</td><td><span class="tag bajo">Listo</span></td></tr>
+        <tr><td>Planificación y cronograma (M. II)</td><td>EDT detallada, estimación formal, cronograma con hitos</td><td>2.1–2.6 (SMART, planning poker, PERT, Gantt, ruta crítica, EDT)</td><td><span class="tag bajo">Listo</span></td></tr>
+        <tr><td>Monitoreo, control y riesgos (M. III)</td><td>KPIs claros y matriz de riesgos con contingencias viables</td><td>3.0–3.4 (KPIs, 10 riesgos, mapa de calor, pre-mortem)</td><td><span class="tag bajo">Listo</span></td></tr>
+        <tr><td>Habilidades blandas (M. IV)</td><td>Plan de comunicación, liderazgo y resolución de conflictos</td><td>4.1–4.2.6</td><td><span class="tag bajo">Listo</span></td></tr>
+        <tr><td>Herramientas software (M. V)</td><td>Uso real de Jira/Trello y GitHub</td><td>5.1–5.3 + capturas y enlaces</td><td><span class="tag medio">Faltan capturas y enlaces</span></td></tr>
+      </table></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <span>INF 224 — Metodología de Proyectos Informáticos</span>
+      <a href="index.html">Ver el sitio →</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
